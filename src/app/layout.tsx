@@ -57,11 +57,6 @@ const websiteJsonLd = {
       name: siteName,
       url: siteUrl,
       publisher: { "@id": absoluteUrl("/#organization") },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${siteUrl}/categories?search={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
     },
   ],
 };

@@ -1,9 +1,27 @@
 export const siteFaqs = [
   {
-    category: "Marketplace",
+    category: "Framework",
     question: "What is Profit Stacking Secrets for?",
     answer:
-      "Profit Stacking Secrets is a curated marketplace for entrepreneurs, founders, consultants, and operators comparing high-level partner offers across sales, systems, AI, profitability, leadership, coaching, technology, events, courses, and digital products.",
+      "Profit Stacking Secrets helps owners identify overlooked revenue, margin, follow-up, delivery, and leverage opportunities before adding more traffic, tools, or complexity. The site combines Mitch Russo's framework, a diagnostic calculator, a planning builder, and practical educational resources.",
+  },
+  {
+    category: "Tools",
+    question: "Where should I start?",
+    answer:
+      "Start with the free Profit Stack Calculator. It scores five practical business levers and points to the first area worth inspecting. The score is a decision aid, not an accounting valuation or a promise of financial results.",
+  },
+  {
+    category: "Tools",
+    question: "What does the Profit Stack Builder do?",
+    answer:
+      "The builder turns a diagnosis into a structured 90-day implementation plan. Use it to document the current constraint, define a measurable target, choose a controlled action, and record how you will review the result.",
+  },
+  {
+    category: "Book",
+    question: "How does the book fit with the tools?",
+    answer:
+      "The book explains the broader Profit Stacking framework. The calculator helps locate a starting point, and the builder helps translate that starting point into an action plan.",
   },
   {
     category: "Affiliate disclosure",
@@ -12,7 +30,7 @@ export const siteFaqs = [
       "No. Profit Stacking Secrets links to third-party partners and may earn referral or affiliate commissions. Pricing, availability, terms, eligibility, proof, and guarantees can change, so buyers should verify current details with the partner.",
   },
   {
-    category: "Curation",
+    category: "Partner offers",
     question: "How are offers chosen?",
     answer:
       "Offers are organized around practical business outcomes and reviewed for category fit, clarity, assets, commission terms, and whether the page can explain who the offer is best for.",

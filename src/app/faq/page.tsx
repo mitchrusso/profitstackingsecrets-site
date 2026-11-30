@@ -4,9 +4,9 @@ import { siteFaqs } from "@/lib/trust";
 import { absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Partner Offer FAQ",
+  title: "Profit Stacking Secrets FAQ",
   description:
-    "Answers to common questions about Profit Stacking Secrets, curated partner offers, affiliate links, submissions, and buyer due diligence.",
+    "Answers about the Profit Stacking framework, calculator, builder, book, educational resources, partner offers, affiliate links, and buyer due diligence.",
   path: "/faq",
 });
 
@@ -54,9 +54,9 @@ export default function FaqPage() {
         <Link href="/" className="text-sm font-bold uppercase tracking-[0.12em] text-[#0e7a5f]">
           Back to Profit Stacking Secrets
         </Link>
-        <h1 className="mt-8 text-4xl font-black">Partner Offer FAQ</h1>
+        <h1 className="mt-8 text-4xl font-black">Profit Stacking Secrets FAQ</h1>
         <p className="mt-6 text-base leading-8 text-[#5d6d66]">
-          Quick answers about using Profit Stacking Secrets, comparing partner offers, understanding affiliate links, and submitting curated business opportunities.
+          Start with the framework and tools, then review how resources, implementation help, and clearly disclosed partner offers fit into the site.
         </p>
 
         <div className="mt-8 space-y-8">

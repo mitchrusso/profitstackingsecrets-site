@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+const scriptSources = ["'self'", "'unsafe-inline'", "https://app.rybbit.io"];
+if (process.env.NODE_ENV !== "production") scriptSources.push("'unsafe-eval'");
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -9,9 +12,12 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
   "style-src 'self' 'unsafe-inline' https:",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.rybbit.io",
-  "connect-src 'self' https: https://app.rybbit.io",
-  "frame-src 'self' https:",
+  `script-src ${scriptSources.join(" ")}`,
+  "script-src-attr 'none'",
+  "connect-src 'self' https://app.rybbit.io https://api-form.tinyemail.com",
+  "frame-src 'none'",
+  "worker-src 'self' blob:",
+  "manifest-src 'self'",
   "upgrade-insecure-requests",
 ].join("; ");
 

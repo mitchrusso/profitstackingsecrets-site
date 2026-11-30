@@ -6861,7 +6861,7 @@ export const resourceArticles: ResourceArticle[] = [
     "title": "Renewal Revenue Map: Find the Missing Second Sale",
     "seoTitle": "Renewal Revenue Map: Find the Missing Second Sale",
     "imageAlt": "Original renewal journey diagram with separate customer stages and an explicit delivery issue branch before a renewal offer.",
-    "description": "Renewal Revenue Map: Find the Missing Second Sale: a practical, researched guide with decisions, implementation steps, a comparison table, an original visual, s",
+    "description": "Map the customer renewal path, locate the missing second-sale step, and test a responsible improvement using reconciled delivery, margin, and payment evidence.",
     "categorySlug": "finance-and-profitability",
     "image": "/images/renewal-revenue-map-find-the-missing-second-sale-original.svg",
     "publishedAt": "2026-09-14T09:00:00-04:00",

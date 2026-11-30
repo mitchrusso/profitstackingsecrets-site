@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { enrollTinyEmailSubscriber, splitName } from "@/lib/tinyemail";
+import { isAllowedOrigin } from "@/lib/request-security";
 
 export const runtime = "nodejs";
 
@@ -40,6 +41,10 @@ function isValidEmail(value: string) {
 }
 
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json({ error: "Request origin is not allowed." }, { status: 403 });
+  }
+
   const formData = await request.formData();
   const honey = clean(formData.get("_honey"));
 

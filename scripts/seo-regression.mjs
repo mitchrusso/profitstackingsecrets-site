@@ -26,6 +26,12 @@ const articles = read("src/lib/articles.ts");
 const articlePage = read("src/app/resources/[slug]/page.tsx");
 const resourcesPage = read("src/app/resources/page.tsx");
 const feedRoute = read("src/app/feed.xml/route.ts");
+const aboutPage = read("src/app/about/page.tsx");
+const faqPage = read("src/app/faq/page.tsx");
+const trust = read("src/lib/trust.ts");
+const requestSecurity = read("src/lib/request-security.ts");
+const calculatorApi = read("src/app/api/calculator-report/route.ts");
+const contactApi = read("src/app/api/contact/route.ts");
 
 assert(categoryPage.includes('"@type": "CollectionPage"'), "Category pages should use CollectionPage schema.");
 assert(categoryPage.includes("breadcrumbJsonLd"), "Category pages should include breadcrumb schema.");
@@ -39,9 +45,12 @@ assert(sitemap.includes("/profit-stack-builder"), "Sitemap should include the Pr
 assert(robots.includes("/sitemap.xml"), "Robots should advertise the sitemap.");
 assert(llms.includes("Profit Stacking Secrets") && llms.includes("Profit Stack Builder"), "llms.txt should describe the site and app workflow.");
 assert(nextConfig.includes("Strict-Transport-Security") && nextConfig.includes("X-Content-Type-Options"), "Security headers should remain configured.");
+assert(nextConfig.includes("process.env.NODE_ENV !== \"production\"") && nextConfig.includes("script-src-attr 'none'"), "Production CSP should exclude unsafe-eval and block script attributes.");
+assert(nextConfig.includes("frame-src 'none'") && !/connect-src[^\n]*\shttps:(?:\s|[;\"])/.test(nextConfig), "CSP should constrain frames and outbound connections.");
 assert(builderPage.includes('"@type": "SoftwareApplication"'), "Profit Stack Builder should use SoftwareApplication schema.");
 assert(bookDownloadApi.includes("/profit-stack-builder"), "Download follow-up email should point to the app upsell.");
 assert(layout.includes("https://app.rybbit.io/api/script.js") && layout.includes('data-site-id="c682939883a0"'), "Rybbit tracking snippet should remain installed.");
+assert(!layout.includes('"@type": "SearchAction"'), "Website schema must not advertise search functionality the site does not provide.");
 assert(layout.includes('type="application/rss+xml"') && layout.includes("/feed.xml"), "Layout should advertise the resource RSS feed.");
 assert(articles.includes("find-hidden-profit-before-buying-more-traffic"), "Resource article data should include the hidden-profit pillar.");
 assert(articles.includes("references:") && articles.includes("https://www.sba.gov"), "Resource articles should include useful references.");
@@ -61,6 +70,7 @@ for (const description of articleDescriptions) {
   assert(description.length >= 50 && description.length <= 220, "Resource descriptions should be complete and snippet-ready.");
 }
 assert(articlePage.includes('"@type": "Article"') && articlePage.includes("breadcrumbJsonLd"), "Resource article pages should include Article and breadcrumb schema.");
+assert(articlePage.includes("image: absoluteUrl(article.image)") && articlePage.includes("isAccessibleForFree: true"), "Article schema should use absolute images and truthful accessibility fields.");
 assert(articlePage.includes('target="_blank"') && articlePage.includes('rel="noopener noreferrer"'), "Article reference links should open safely in a new tab.");
 assert(resourcesPage.includes("resourceArticles.map"), "Resources hub should link to individual articles.");
 assert(categoryPage.includes("getArticlesByCategory"), "Category pages should surface related articles.");
@@ -68,5 +78,12 @@ assert(sitemap.includes("resourceArticles.map"), "Sitemap should include resourc
 assert(llms.includes("/resources/find-hidden-profit-before-buying-more-traffic"), "llms.txt should list major resource articles.");
 assert(llms.includes("/feed.xml") && llms.includes("/resources/profit-leak-scorecard-for-service-businesses"), "llms.txt should expose feed and expanded resource coverage.");
 assert(feedRoute.includes("application/rss+xml") && feedRoute.includes("resourceArticles"), "RSS feed route should publish resource articles.");
+assert(aboutPage.includes("self-diagnosis") && aboutPage.includes('"@type": "AboutPage"'), "About page should reflect the current framework-first strategy and entity schema.");
+assert(faqPage.includes("Profit Stacking Secrets FAQ") && trust.includes("Where should I start?"), "FAQ should explain the primary framework and tools before partner offers.");
+assert(requestSecurity.includes("isAllowedOrigin") && requestSecurity.includes("profitstackingsecrets.com"), "Form APIs should share an explicit same-origin policy.");
+for (const source of [bookDownloadApi, calculatorApi, contactApi]) {
+  assert(source.includes("isAllowedOrigin(request)"), "Every public form API should reject cross-origin submissions.");
+}
+assert(!/Access-Control-Allow-Origin[^\n]*\*/i.test(nextConfig + calculatorApi + contactApi), "Wildcard CORS must not be enabled.");
 
 console.log("SEO regression checks passed.");

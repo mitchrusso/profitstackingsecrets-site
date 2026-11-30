@@ -4,7 +4,7 @@ import { offerCategories, partnerOffers } from "@/lib/offers";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const siteUpdatedAt = new Date("2026-11-29T00:00:00-05:00");
   const staticRoutes = [
     "",
     "/about",
@@ -30,13 +30,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route || "/"),
-      lastModified: now,
+      lastModified: siteUpdatedAt,
       changeFrequency: route === "/resources" ? ("daily" as const) : ("monthly" as const),
       priority: route === "" ? 1 : 0.7,
     })),
     ...offerCategories.map((category) => ({
       url: absoluteUrl(`/categories/${category.slug}`),
-      lastModified: now,
+      lastModified: siteUpdatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...partnerOffers.map((offer) => ({
       url: absoluteUrl(`/offers/${offer.slug}`),
-      lastModified: now,
+      lastModified: siteUpdatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
