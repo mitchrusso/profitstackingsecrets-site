@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Accounts receivable concentration map</title>
+  <desc id="desc">Original chart combining invoice aging bands with customer concentration to reveal collection exposure.</desc>
+  <rect width="1200" height="760" fill="#EDF7F0"/>
+  <rect width="1200" height="28" fill="#D4A72C"/>
+  <text x="70" y="88" fill="#173B2C" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">PROFIT STACKING SECRETS</text>
+  <text x="70" y="154" fill="#173B2C" font-family="Arial, sans-serif" font-size="44" font-weight="700">Receivables risk has two dimensions</text>
+  <g font-family="Arial, sans-serif">
+    <text x="94" y="230" fill="#173B2C" font-size="23" font-weight="700">CUSTOMER</text>
+    <text x="398" y="230" fill="#173B2C" font-size="23" font-weight="700">CURRENT</text>
+    <text x="596" y="230" fill="#173B2C" font-size="23" font-weight="700">31–60</text>
+    <text x="765" y="230" fill="#173B2C" font-size="23" font-weight="700">61–90</text>
+    <text x="932" y="230" fill="#173B2C" font-size="23" font-weight="700">90+</text>
+    <g stroke="#97B7A4" stroke-width="3" fill="#fff">
+      <rect x="70" y="250" width="1060" height="86"/><rect x="70" y="336" width="1060" height="86"/>
+      <rect x="70" y="422" width="1060" height="86"/><rect x="70" y="508" width="1060" height="86"/>
+    </g>
+    <text x="94" y="303" fill="#173B2C" font-size="23">North</text><text x="94" y="389" fill="#173B2C" font-size="23">Harbor</text>
+    <text x="94" y="475" fill="#173B2C" font-size="23">Juniper</text><text x="94" y="561" fill="#173B2C" font-size="23">Other</text>
+    <rect x="374" y="268" width="150" height="50" rx="10" fill="#6FA585"/><rect x="548" y="354" width="150" height="50" rx="10" fill="#D4A72C"/>
+    <rect x="722" y="440" width="150" height="50" rx="10" fill="#D88952"/><rect x="896" y="268" width="150" height="50" rx="10" fill="#B84C43"/>
+    <text x="405" y="301" fill="#fff" font-size="20">$18k</text><text x="579" y="387" fill="#173B2C" font-size="20">$9k</text>
+    <text x="753" y="473" fill="#fff" font-size="20">$6k</text><text x="927" y="301" fill="#fff" font-size="20">$11k</text>
+    <text x="70" y="654" fill="#173B2C" font-size="24" font-weight="700">Decision:</text>
+    <text x="190" y="654" fill="#173B2C" font-size="22">prioritize by age × amount × customer dependency—not age alone.</text>
+    <text x="70" y="704" fill="#173B2C" font-size="18">Illustrative amounts only • reconcile to the ledger before acting</text>
+  </g>
+</svg>

@@ -212,6 +212,92 @@ export const resourceArticles: ResourceArticle[] = [
     }
   },
   {
+    slug: "accounts-receivable-aging-customer-concentration",
+    title: "Accounts Receivable Aging: Add Customer Concentration Before You Prioritize Collections",
+    description: "Combine invoice aging with customer concentration to identify collection exposure, assign follow-up, and improve cash visibility without treating expected payments as guaranteed cash.",
+    categorySlug: "finance-and-profitability",
+    image: "/images/accounts-receivable-concentration-map.svg",
+    publishedAt: "2026-11-30",
+    updatedAt: "2026-11-30",
+    keywords: ["accounts receivable aging", "customer concentration risk", "invoice collection priorities", "cash flow planning"],
+    summary: "An aging report shows how late an invoice is. A concentration view shows how much of the business's expected cash depends on the same customer. Put both on one page before setting collection priorities.",
+    table: {
+      caption: "Receivables concentration worksheet",
+      columns: ["Field", "What to calculate", "Decision it supports"],
+      rows: [
+        ["Aging band", "Current, 1–30, 31–60, 61–90, and over 90 days using documented due dates", "Separates timing from assumptions"],
+        ["Customer balance", "All open invoices and valid credits for one customer", "Shows total exposure to one payer"],
+        ["Share of receivables", "Customer open balance divided by total open receivables", "Highlights concentration that an invoice-only list hides"],
+        ["Dispute status", "Undisputed, documentation requested, service issue, or formal dispute", "Routes the account to the right owner"],
+        ["Next evidence-based action", "Document, contact, resolve, escalate, or revise the forecast", "Creates an accountable follow-up"]
+      ]
+    },
+    sections: [
+      {
+        heading: "Why an ordinary aging report can mislead",
+        body: [
+          "A standard aging report sorts invoices by time outstanding. That is necessary, but it does not show whether several invoices belong to the same customer or whether one expected payment dominates the cash plan. Five modest-looking invoices from one customer can create more exposure than one larger invoice from a diversified account base.",
+          "Add a customer-level subtotal and percentage of total receivables. This does not predict whether a customer will pay. It reveals where a delayed, disputed, or inaccurate balance would have the greatest effect on planned cash."
+        ]
+      },
+      {
+        heading: "Reconcile the source before ranking accounts",
+        body: [
+          "Start with the accounts-receivable subsidiary ledger and reconcile its total to the general ledger for the same date. Confirm invoice dates, contractual due dates, payments in transit, credit memos, deposits, retainers, refunds, and balances already written off or sent to another process.",
+          "Do not age an invoice from memory or from the date someone expected payment. Use the written agreement and accounting records. If the records disagree, label the item unresolved and assign reconciliation before collection activity."
+        ]
+      },
+      {
+        heading: "Build the customer concentration layer",
+        body: [
+          "Group every open item by the legal customer or payer responsible for payment. Calculate each customer's open balance and divide it by total open receivables. Keep related entities separate unless the contract and accounting records support combining them.",
+          "Then split each customer balance across aging bands. This creates a matrix: customers in rows, aging bands in columns. The matrix shows whether concentration sits in current invoices, older balances, or a mixture that requires different follow-up."
+        ]
+      },
+      {
+        heading: "Separate collection work from dispute resolution",
+        body: [
+          "An undisputed late invoice needs a documented reminder and promised-payment record. A balance tied to missing acceptance evidence, scope disagreement, damaged delivery, or a billing error needs resolution by the owner who can address that issue. Repeating payment reminders will not repair missing proof.",
+          "Add a status field with a controlled list: no issue reported, documentation requested, service or delivery issue, pricing or scope dispute, payment promised, and escalated for professional review. Record facts and dates rather than labels such as difficult customer."
+        ]
+      },
+      {
+        heading: "Prioritize with exposure and actionability",
+        body: [
+          "Rank the work using four factors: age, amount, concentration, and whether the next action is within the business's control. A highly concentrated balance with a resolvable documentation gap may deserve attention before an older but immaterial invoice.",
+          "Do not convert the ranking into harassment or ignore contract terms, collection laws, bankruptcy notices, or customer disputes. Collection communications and escalation should follow the agreement and applicable law, with qualified legal guidance where necessary."
+        ]
+      },
+      {
+        heading: "Keep expected cash separate from available cash",
+        body: [
+          "Create a cash forecast assumption for each material customer balance: confirmed payment date, customer estimate, internal estimate, or no reliable date. Only a cleared deposit becomes available cash. A promise, purchase order, invoice, or aging category is not cash in the bank.",
+          "Run a downside view that delays the largest concentrated balance beyond the forecast period. The purpose is not to assume failure; it is to see which payroll, tax, vendor, or operating commitments would need a contingency plan."
+        ]
+      },
+      {
+        heading: "Use a weekly review with named ownership",
+        body: [
+          "Review the matrix on the same day each week. For each material balance, record the last verified event, next action, owner, due date, and evidence required to close the item. Compare promised dates with actual receipts so forecast assumptions improve over time.",
+          "Archive snapshots rather than overwriting the only copy. A short history reveals whether a balance is moving, repeatedly re-promised, disputed, or simply waiting for an agreed milestone."
+        ]
+      },
+      {
+        heading: "Educational and professional-use note",
+        body: [
+          "This article provides general business education, not accounting, tax, legal, credit, collection, or investment advice. Revenue recognition, allowance methods, write-offs, customer credits, collection practices, and reporting requirements depend on the business, contract, accounting method, and jurisdiction.",
+          "There is no guaranteed concentration threshold or collection outcome. Reconcile the ledger with a qualified bookkeeper or accountant and obtain legal guidance before material collection, credit, contract, or write-off decisions."
+        ]
+      }
+    ],
+    references: [
+      { label: "U.S. Small Business Administration: Manage your finances", url: "https://www.sba.gov/business-guide/manage-your-business/manage-your-finances" },
+      { label: "IRS: Business expenses and recordkeeping", url: "https://www.irs.gov/businesses/small-businesses-self-employed/recordkeeping" },
+      { label: "Federal Trade Commission: Fair Debt Collection Practices Act", url: "https://www.ftc.gov/legal-library/browse/rules/fair-debt-collection-practices-act-text" }
+    ],
+    cta: { label: "Run the Profit Stack Calculator", href: "/calculator" }
+  },
+  {
     "slug": "vendor-bill-review-match-the-service-record-before-payment",
     "title": "Vendor Bill Review: Match the Service Record Before Payment",
     "seoTitle": "Vendor Bill Review: Match the Service Record Before Payment",
